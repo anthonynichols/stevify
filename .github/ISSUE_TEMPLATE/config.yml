@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Unraid Forum Support Thread
+    url: https://forums.unraid.net/topic/201676-support-stevify-put-your-friends-face-on-every-plex-audiobook-cover/
+    about: Questions about the Unraid Community Applications template or Unraid setup
+  - name: Security Vulnerability
+    url: https://github.com/anthonynichols/stevify/security/advisories/new
+    about: Report a security issue privately instead of opening a public issue

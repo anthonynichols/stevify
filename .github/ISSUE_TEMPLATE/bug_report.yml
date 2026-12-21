@@ -1,0 +1,50 @@
+name: Bug report
+description: Something broke (or Steven came out slightly too cursed in a technical way)
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report a bug! Please fill out the details below so it's easy to reproduce.
+
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: How are you running Stevify?
+      options:
+        - Unraid (Community Applications)
+        - Docker Compose (ghcr.io image)
+        - docker run
+        - Local Node.js 24
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected instead.
+      placeholder: Stevify failed to...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Label a book with Stevify
+        2. Click Send to Google
+        3. ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Paste output from the Activity log or `docker logs stevify` (please redact any API keys or Plex tokens!).
+      render: shell
+    validations:
+      required: false

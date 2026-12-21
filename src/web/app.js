@@ -207,27 +207,23 @@ async function refresh() {
   pollTimer = setTimeout(refresh, S?.status.running ? 1200 : 5000);
 }
 const toast = (msg) => { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 4200); };
-async function post(url, body, el) {
+const busy = async (el, fn) => { if (el) { el.disabled = true; el.setAttribute("aria-busy", "true"); } try { await fn(); } finally { if (el?.isConnected) { el.disabled = false; el.removeAttribute("aria-busy"); } } };
+const post = async (url, body, el) => {
   const home = el?.closest('[data-key^="b"]')?.dataset.key;
-  if (el) { el.disabled = true; el.setAttribute("aria-busy", "true"); }
-  try {
-    const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body ?? {}) });
-    if (!r.ok) toast((await r.json().catch(() => ({}))).error ?? `Request failed (${r.status})`);
-  } catch { toast("Couldn't reach Stevify."); }
-  finally { if (el?.isConnected) { el.disabled = false; el.removeAttribute("aria-busy"); } }
+  await busy(el, async () => {
+    try { const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body ?? {}) }); if (!r.ok) toast((await r.json().catch(() => ({}))).error ?? `Request failed (${r.status})`); }
+    catch { toast("Couldn't reach Stevify."); }
+  });
   await refresh();
   if (home && (!document.activeElement || document.activeElement === document.body)) document.querySelector(`[data-key="${home}"] button, [data-key="t${home.slice(1)}"]`)?.focus({ preventScroll: true });
-}
+};
 const b64 = (file) => new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = bad; r.readAsDataURL(file); });
-async function search(el) {
+const search = async (el) => {
   const q = $("q").value.trim();
   if (!q) { results = []; return render(); }
-  if (el) { el.disabled = true; el.setAttribute("aria-busy", "true"); }
-  try { const r = await (await fetch("/api/search?q=" + encodeURIComponent(q))).json(); results = r.length ? r : null; }
-  catch { toast("Search failed."); }
-  finally { if (el) { el.disabled = false; el.removeAttribute("aria-busy"); } }
+  await busy(el, async () => { try { const r = await (await fetch("/api/search?q=" + encodeURIComponent(q))).json(); results = r.length ? r : null; } catch { toast("Search failed."); } });
   render();
-}
+};
 
 const actions = {
   choose: (d, el) => { el.closest(".covers")?.querySelectorAll("figure").forEach((f) => f.classList.toggle("chosen", f.dataset.key === `c${d.cover}`)); return post(`/api/books/${d.book}/choose`, { coverId: Number(d.cover) }, el); },
@@ -242,14 +238,18 @@ const actions = {
   assign: (d, el) => { const name = assigning; assigning = null; results = []; return post("/api/inbox/assign", { name, ratingKey: d.rk }, el); },
   "pick-refs": () => $("ref-input").click(),
 };
-document.addEventListener("click", (e) => {
-  const el = e.target.closest("[data-act],[data-post]");
-  if (!el) return;
-  if (el.dataset.post) return post(el.dataset.post, el.dataset.body ? JSON.parse(el.dataset.body) : {}, el);
-  actions[el.dataset.act]?.(el.dataset, el);
+const on = (t, ev, fn) => t.addEventListener(ev, fn), refsEl = $("refs");
+const uploadRefs = async (fs) => { for (const f of [...fs].filter((x) => x.type.startsWith("image/"))) await post("/api/refs", { data: await b64(f) }); };
+on(document, "click", (e) => { const el = e.target.closest("[data-act],[data-post]"); if (el) el.dataset.post ? post(el.dataset.post, el.dataset.body ? JSON.parse(el.dataset.body) : {}, el) : actions[el.dataset.act]?.(el.dataset, el); });
+on(document, "keydown", (e) => {
+  if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName)) { e.preventDefault(); $("q").focus(); }
+  else if (e.key === "Enter" && e.target.id === "q") search();
+  else if (e.key === "Enter" && e.target.id?.startsWith("hint-")) actions.reroll({ book: e.target.id.slice(5) });
 });
-$("q").addEventListener("keydown", (e) => { if (e.key === "Enter") search(); });
-$("cover-input").addEventListener("change", async (e) => { const f = e.target.files[0]; e.target.value = ""; if (f && uploadFor) await post(`/api/books/${uploadFor}/upload`, { data: await b64(f) }); });
-$("ref-input").addEventListener("change", async (e) => { const fs = [...e.target.files]; e.target.value = ""; for (const f of fs) await post("/api/refs", { data: await b64(f) }); });
-document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+on($("cover-input"), "change", async (e) => { const f = e.target.files[0]; e.target.value = ""; if (f && uploadFor) await post(`/api/books/${uploadFor}/upload`, { data: await b64(f) }); });
+on($("ref-input"), "change", async (e) => { const fs = [...e.target.files]; e.target.value = ""; await uploadRefs(fs); });
+on(refsEl, "dragover", (e) => { e.preventDefault(); refsEl.classList.add("drop"); });
+on(refsEl, "dragleave", (e) => { if (!refsEl.contains(e.relatedTarget)) refsEl.classList.remove("drop"); });
+on(refsEl, "drop", async (e) => { e.preventDefault(); refsEl.classList.remove("drop"); await uploadRefs(e.dataTransfer.files); });
+on(document, "visibilitychange", () => { if (!document.hidden) refresh(); });
 refresh();

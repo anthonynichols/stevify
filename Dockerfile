@@ -1,4 +1,7 @@
 FROM node:24-slim
+LABEL org.opencontainers.image.source="https://github.com/anthonynichols/stevify" \
+      org.opencontainers.image.description="Put your friend's face on every Plex audiobook cover — enforced every 15 minutes, forever." \
+      org.opencontainers.image.licenses="MIT"
 WORKDIR /app
 COPY package.json ./
 COPY src ./src

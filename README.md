@@ -8,11 +8,12 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/anthonynichols/stevify/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/anthonynichols/stevify/ci.yml?branch=main&label=ci&style=flat-square&labelColor=1c1c1c&color=e5a00d"></a>
+  <a href="https://github.com/anthonynichols/stevify/pkgs/container/stevify"><img alt="Docker" src="https://img.shields.io/github/actions/workflow/status/anthonynichols/stevify/docker.yml?branch=main&label=docker&style=flat-square&labelColor=1c1c1c&color=e5a00d"></a>
   <img alt="Node 24" src="https://img.shields.io/badge/node-24-e5a00d?style=flat-square&labelColor=1c1c1c">
   <img alt="Runtime dependencies: 0" src="https://img.shields.io/badge/runtime%20deps-0-e5a00d?style=flat-square&labelColor=1c1c1c">
-  <img alt="Plex" src="https://img.shields.io/badge/plex-audiobooks-e5a00d?style=flat-square&labelColor=1c1c1c">
-  <img alt="Gemini" src="https://img.shields.io/badge/gemini-3.1%20flash%20image-e5a00d?style=flat-square&labelColor=1c1c1c">
-  <img alt="Steven: everywhere" src="https://img.shields.io/badge/steven-everywhere-e5a00d?style=flat-square&labelColor=1c1c1c">
+  <a href="https://forums.unraid.net/topic/201676-support-stevify-put-your-friends-face-on-every-plex-audiobook-cover/"><img alt="Unraid Community Apps" src="https://img.shields.io/badge/unraid-community%20apps-e5a00d?style=flat-square&labelColor=1c1c1c"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-e5a00d?style=flat-square&labelColor=1c1c1c"></a>
   <img alt="Usefulness: none" src="https://img.shields.io/badge/usefulness-none-f0706a?style=flat-square&labelColor=1c1c1c">
 </p>
 
@@ -112,6 +113,12 @@ One page, served by the container on port `5318`. It shows:
 - **A Gemini API key** with billing turned on, from [Google AI Studio](https://aistudio.google.com/). Image generation isn't on the free tier.
 - **Photos of a willing friend.** See the box above. Seriously.
 
+### Unraid (Community Applications)
+
+1. Open the **Apps** tab in Unraid and search for **Stevify**.
+2. Paste your `GEMINI_API_KEY`, `PLEX_URL`, and `PLEX_TOKEN` (and optionally change `SUBJECT_NAME` to your friend's name).
+3. Click **Apply** and open the WebUI on port `5318`.
+
 ### Quick start (Docker Compose)
 
 No need to clone the repo. Create a folder with `docker-compose.yml` and `.env`:
@@ -195,7 +202,7 @@ ssh my-server 'umask 077; echo GEMINI_API_KEY=... > /srv/stevify/stevify.env'
 
 ## Configuration
 
-Set these as environment variables on the container. `GEMINI_API_KEY` belongs in `stevify.env`; the rest can go there too.
+Set these as environment variables on the container (for example in `.env` or Unraid's container template).
 
 | Variable | Default | What it does |
 |---|---|---|
@@ -290,7 +297,7 @@ src/
 ---
 
 <p align="center">
-  <sub>MIT Licensed (<a href="LICENSE">LICENSE</a>) · <a href="CONTRIBUTING.md">Contributing</a> · <a href="SECURITY.md">Security</a><br>
+  <sub>MIT Licensed (<a href="LICENSE">LICENSE</a>) · <a href="CONTRIBUTING.md">Contributing</a> · <a href="SECURITY.md">Security</a> · <a href="https://forums.unraid.net/topic/201676-support-stevify-put-your-friends-face-on-every-plex-audiobook-cover/">Unraid Support</a><br>
   Not affiliated with Plex, Google, Audnexus or any Steven.<br>
   Cover art belongs to its authors, artists and publishers, and is shown here, lovingly defaced, as examples.<br>
   Built with questionable judgment and an unreasonable amount of care.</sub>

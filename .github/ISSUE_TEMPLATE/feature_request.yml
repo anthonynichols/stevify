@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest an improvement, new media type, or gloriously unnecessary feature
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like Stevify to do?
+      description: Describe the feature or workflow improvement you have in mind.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Screenshots, mockups, or examples of how you'd use it.
+    validations:
+      required: false
