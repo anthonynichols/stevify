@@ -103,7 +103,7 @@ function reviewCard(b, named = true) {
     ? btn(`Reroll ×${S.candidates} · ~${money(S.price.book)}`, `data-act="reroll" data-book="${b.id}" title="Half price batch"`)
       + btn(`Now ×${S.rushCandidates} · ~${money(S.price.now)}`, `data-act="reroll-now" data-book="${b.id}" title="Full price immediate"`)
     : btn("Reroll", `data-act="reroll" data-book="${b.id}"`);
-  return card(`b${b.id}`, b.status === "failed" ? "failed" : "", `<b>${esc(b.title)}</b><span class="dim">${esc(b.author)}</span>`,
+  return card(`b${b.id}`, b.status === "failed" ? "failed" : "", `<b>${esc(b.title)}</b><span class="dim">${esc(b.author)}</span>${named ? "" : `<span class="spacer"></span>${btn("Close", `data-act="toggle" data-book="${b.id}"`, "quiet")}`}`,
     `${b.error ? `<div class="error">${esc(b.error)}</div>` : ""}<div class="covers">${origFig(b.id)}${b.covers.map((c) => coverFig(b, c)).join("")}</div>
     <div class="controls" data-key="ctl"><input type="text" id="hint-${b.id}" data-key="hint" placeholder="Reroll hint…" value="${esc(b.hint)}">
       ${rr}${btn("Upload", `data-act="upload" data-book="${b.id}"`)}${b.status !== "applied" ? postBtn("Skip", `/api/books/${b.id}/skip`, "", "quiet") : ""}</div>`, named ? vt(b.id) : "");
@@ -158,12 +158,12 @@ function topView() {
   return html || `<div class="empty" data-key="empty">Nothing waiting. Label an audiobook <b>${esc(cap(S.label))}</b> in Plex, or search below.</div>`;
 }
 
+const gridCols = () => { const g = document.querySelector(".grid"), s = g ? getComputedStyle(g).gridTemplateColumns : ""; return s.includes("px") ? s.trim().split(/\s+/).length : Math.max(1, Math.floor((Math.min(innerWidth, 1400) - 34) / 164)); };
 function bottomView() {
-  const applied = S.books.filter((b) => b.status === "applied"), skipped = S.books.filter((b) => b.status === "skipped");
-  return (applied.length
-    ? `<h2 data-key="ah">In Plex <span class="count">${applied.length}</span></h2><p class="hint" data-key="ahint">Checked every ${plural(S.intervalMinutes, "minute")}. Click to edit.</p>
-      <div class="grid" data-key="grid">${applied.map((b) => `<button class="tile ${open.has(b.id) ? "open" : ""}" data-key="t${b.id}" data-act="toggle" data-book="${b.id}" ${vt(b.id)}><div class="frame">${coverImg(b.covers.find((c) => c.id === b.cover_id) ?? { id: b.cover_id })}</div><div class="t trunc">${esc(b.title)}</div><div class="s trunc">${esc(b.last_action ?? "")}</div></button>`).join("")}</div>
-      ${applied.filter((b) => open.has(b.id)).map((b) => `<div data-key="o${b.id}" class="mt14">${reviewCard(b, false)}</div>`).join("")}` : "")
+  const applied = S.books.filter((b) => b.status === "applied"), skipped = S.books.filter((b) => b.status === "skipped"), cols = open.size ? gridCols() : 1;
+  const cells = applied.map((b, i) => `<button class="tile ${open.has(b.id) ? "open" : ""}" data-key="t${b.id}" data-act="toggle" data-book="${b.id}" ${vt(b.id)}><div class="frame">${coverImg(b.covers.find((c) => c.id === b.cover_id) ?? { id: b.cover_id })}</div><div class="t trunc">${esc(b.title)}</div><div class="s trunc">${esc(b.last_action ?? "")}</div></button>`
+    + (open.size && ((i + 1) % cols === 0 || i === applied.length - 1) ? applied.slice(i - (i % cols), i + 1).filter((x) => open.has(x.id)).map((x) => `<div data-key="o${x.id}" class="drawer">${reviewCard(x, false)}</div>`).join("") : "")).join("");
+  return (applied.length ? `<h2 data-key="ah">In Plex <span class="count">${applied.length}</span></h2><p class="hint" data-key="ahint">Checked every ${plural(S.intervalMinutes, "minute")}. Click to edit.</p><div class="grid" data-key="grid">${cells}</div>` : "")
     + (skipped.length ? `<h2 data-key="sh">Skipped <span class="count">${skipped.length}</span></h2><div class="queue" data-key="sk">${skipped.map((b) => `<div class="row" data-key="s${b.id}" ${vt(b.id)}><span class="grow">${esc(b.title)} ${dim(esc(b.author))}</span>${postBtn("Queue again", `/api/books/${b.id}/reroll`)}</div>`).join("")}</div>` : "");
 }
 
@@ -231,7 +231,7 @@ const actions = {
   "reroll-now": (d, el) => post(`/api/books/${d.book}/reroll`, { hint: $(`hint-${d.book}`)?.value ?? "", now: true }, el),
   "batch-cancel": (d, el) => confirm("Cancel this batch? Unfinished covers are dropped.") && post(`/api/batches/${d.name}/cancel`, {}, el),
   upload: (d) => { uploadFor = Number(d.book); $("cover-input").click(); },
-  toggle: (d) => { const id = Number(d.book); open.has(id) ? open.delete(id) : open.add(id); render(); },
+  toggle: (d) => { const id = Number(d.book), add = !open.has(id); add ? open.add(id) : open.delete(id); render(); if (add) document.querySelector(`[data-key="o${id}"]`)?.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "nearest" }); },
   search: (_d, el) => search(el),
   "assign-start": (d) => { assigning = d.name; render(); $("q").focus(); $("q").scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "center" }); },
   "assign-cancel": () => { assigning = null; render(); },
@@ -252,4 +252,5 @@ on(refsEl, "dragover", (e) => { e.preventDefault(); refsEl.classList.add("drop")
 on(refsEl, "dragleave", (e) => { if (!refsEl.contains(e.relatedTarget)) refsEl.classList.remove("drop"); });
 on(refsEl, "drop", async (e) => { e.preventDefault(); refsEl.classList.remove("drop"); await uploadRefs(e.dataTransfer.files); });
 on(document, "visibilitychange", () => { if (!document.hidden) refresh(); });
+on(window, "resize", () => { if (open.size) render(); });
 refresh();

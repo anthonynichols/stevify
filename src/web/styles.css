@@ -84,6 +84,7 @@ a.zoom { z-index: 1; } img.develop { animation: develop 1.1s var(--ease) both; }
 .tile .frame { transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
 .tile:hover .frame { transform: translateY(-3px); box-shadow: 0 10px 24px -8px rgb(0 0 0 / .7); }
 .tile .t { font-size: 12px; margin-top: 6px; } .tile .s { font-size: 11px; color: var(--faint); }
+.drawer { grid-column: 1 / -1; } .drawer .card { margin: 2px 0 4px; border-color: rgb(229 160 13 / .45); }
 .refs figure { width: 96px; } .refs figcaption { min-height: 0; } .refs.drop { outline: 2px dashed var(--acc); outline-offset: 6px; border-radius: 10px; }
 .results { margin-top: 10px; max-width: 760px; }
 .results .r { display: flex; gap: 10px; align-items: center; padding: 7px 4px; border-bottom: 1px solid var(--ln); }
