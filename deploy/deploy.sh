@@ -37,7 +37,7 @@ if [ "$WAIT_SAFE" = 1 ]; then
 fi
 EXTRA_ARGS=()
 if [ "$UNRAID" = 1 ]; then
-  EXTRA_ARGS+=(-l net.unraid.docker.managed=dockerman -l "net.unraid.docker.webui=http://[IP]:[PORT:$PORT]/")
+  EXTRA_ARGS+=(-l net.unraid.docker.managed=dockerman -l "net.unraid.docker.webui=http://[IP]:[PORT:$PORT]/" -l "net.unraid.docker.icon=https://raw.githubusercontent.com/anthonynichols/stevify/main/docs/img/icon.png")
 fi
 docker rm -f stevify >/dev/null 2>&1 || true
 docker run -d --name stevify --restart unless-stopped \

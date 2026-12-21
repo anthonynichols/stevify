@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommunityApplications>
+  <Profile>
+    Self-hosted side projects and Unraid Docker templates by Anthony Nichols. Currently home to Stevify — putting your friend's face on every audiobook cover in your Plex library and defending it forever. Report issues on GitHub or in the Unraid forum support thread.
+  </Profile>
+  <Icon>https://raw.githubusercontent.com/anthonynichols/stevify/main/docs/img/icon.png</Icon>
+  <WebPage>https://github.com/anthonynichols/stevify</WebPage>
+  <Forum>https://forums.unraid.net/topic/201676-support-stevify-put-your-friends-face-on-every-plex-audiobook-cover/</Forum>
+</CommunityApplications>

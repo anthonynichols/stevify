@@ -5,7 +5,9 @@ node_modules
 data
 deploy
 docs
+templates
 test
+ca_profile.xml
 *.env
 .env.example
 docker-compose.yml
