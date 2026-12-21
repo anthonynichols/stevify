@@ -40,7 +40,7 @@ Stevify watches your Plex audiobook library for books you've labelled, asks Goog
 Real covers from my library. Each one wipes between the cover as published and the cover as Stevified.
 
 <p align="center">
-  <img src="docs/img/gallery.svg" alt="Twelve audiobook covers (1% Lifesteal, He Who Fights With Monsters 1, Dungeon Crawler Carl, The Twelfth Cataclysm, The Path of Ascension, The Artificer's Chronicles, The Primal Hunter 1, A Brief History of Chronomancy, Defiance of the Fall 1, Reaper's Gale, Of Sea and Shadow and Mark of the Fool), each wiping between the original and the Stevified version." width="100%">
+  <img src="docs/img/gallery.svg" alt="Twelve audiobook covers (1% Lifesteal, He Who Fights With Monsters 1, Dungeon Crawler Carl, The Twelfth Cataclysm, The Path of Ascension, The Artificer's Chronicles, The Primal Hunter 1, A Brief History of Chronomancy, Defiance of the Fall 1, Expanse: Unbound 6, Of Sea and Shadow and Mark of the Fool), each wiping between the original and the Stevified version." width="100%">
 </p>
 
 Same title lettering, same "ONLY FROM audible" banners, same series numbers. Different guy.
