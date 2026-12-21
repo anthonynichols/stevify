@@ -14,6 +14,7 @@
   <img alt="Runtime dependencies: 0" src="https://img.shields.io/badge/runtime%20deps-0-e5a00d?style=flat-square&labelColor=1c1c1c">
   <a href="https://forums.unraid.net/topic/201676-support-stevify-put-your-friends-face-on-every-plex-audiobook-cover/"><img alt="Unraid Community Apps" src="https://img.shields.io/badge/unraid-community%20apps-e5a00d?style=flat-square&labelColor=1c1c1c"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-e5a00d?style=flat-square&labelColor=1c1c1c"></a>
+  <img alt="Steven: everywhere" src="https://img.shields.io/badge/steven-everywhere-e5a00d?style=flat-square&labelColor=1c1c1c">
   <img alt="Usefulness: none" src="https://img.shields.io/badge/usefulness-none-f0706a?style=flat-square&labelColor=1c1c1c">
 </p>
 
