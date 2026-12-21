@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stevify</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <div class="bar-row">
+    <h1>Stevify</h1>
+    <div id="phase" class="dim small"><span class="dot"></span><span class="trunc">Connecting…</span></div>
+    <span class="spacer"></span>
+    <span id="spend" class="dim small tnum" title="Estimated from Google's list prices"></span>
+    <button class="primary" data-post="/api/run">Run now</button>
+  </div>
+  <div id="runbar"><i></i></div>
+</header>
+<main>
+  <div id="top"></div>
+  <h2>Add a book</h2>
+  <p class="hint" id="label-hint"></p>
+  <div class="controls">
+    <input type="text" id="q" placeholder="Search the audiobook libraries" autocomplete="off">
+    <button data-act="search">Search</button>
+  </div>
+  <div id="results" class="results"></div>
+  <div id="inbox"></div>
+  <h2 id="refs-head">Reference photos</h2>
+  <p class="hint">3–5 clear photos from different angles work best. Every photo goes to the model with each cover.</p>
+  <div id="refs" class="refs"></div>
+  <div class="controls">
+    <button data-act="pick-refs">Add photos</button>
+    <input type="file" id="ref-input" accept="image/*" multiple hidden>
+  </div>
+  <div id="bottom"></div>
+  <details class="log"><summary>Activity log</summary><pre id="log"></pre></details>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="cover-input" accept="image/*" hidden>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

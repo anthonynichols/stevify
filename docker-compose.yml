@@ -1,0 +1,18 @@
+services:
+  stevify:
+    image: ghcr.io/anthonynichols/stevify:latest
+    container_name: stevify
+    restart: unless-stopped
+    ports:
+      - "${PORT:-5318}:5318"
+    env_file:
+      - .env
+    volumes:
+      - "${DATA_DIR:-./data}:/data"
+      # Optional: read PlexOnlineToken live instead of setting PLEX_TOKEN in .env
+      # - "${PLEX_DATA}:/plex:ro"
+      # Optional: save stevify.<ext> + stevify.json next to each book for disaster recovery
+      # (Mount at the same container path Plex uses; can be added later to auto-backfill.)
+      # - "${MEDIA_DIR}:/media"
+    # Optional: run as a specific host UID:GID (useful on Linux/Unraid when mounting /media)
+    # user: "${PUID:-1000}:${PGID:-1000}"

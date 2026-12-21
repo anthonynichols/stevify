@@ -1,0 +1,17 @@
+.git
+.github
+.impeccable
+node_modules
+data
+deploy
+docs
+test
+*.env
+.env.example
+docker-compose.yml
+README.md
+CONTRIBUTING.md
+SECURITY.md
+LICENSE
+tsconfig.json
+package-lock.json
