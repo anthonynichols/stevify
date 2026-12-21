@@ -8,7 +8,7 @@
   <Privileged>false</Privileged>
   <Support>https://forums.unraid.net/topic/201676-support-stevify-put-your-friends-face-on-every-plex-audiobook-cover/</Support>
   <Project>https://github.com/anthonynichols/stevify</Project>
-  <Overview>Put your friend's face on every audiobook cover in your Plex library — and defend it forever. Stevify watches your Plex audiobook library (Audnexus agent) for a label or WebUI search, repaints covers with Google Gemini in each cover's original art style (half-price Batch API by default), lets you pick the winner, and enforces your chosen covers every 15 minutes. Batteries not included; bring your own friend's photos.</Overview>
+  <Overview>Put your friend's face on every audiobook cover in your Plex library. Stevify watches your Plex audiobook library (Audnexus agent) for a label or WebUI search, repaints covers with Google Gemini in each cover's original art style (half-price Batch API by default), lets you pick the winner, and keeps your chosen covers applied in Plex. Batteries not included; bring your own friend's photos.</Overview>
   <Category>MediaApp:Books MediaApp:Other Tools:</Category>
   <WebUI>http://[IP]:[PORT:5318]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/anthonynichols/stevify/main/templates/stevify.xml</TemplateURL>

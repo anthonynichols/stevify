@@ -26,7 +26,7 @@ My friend Steven is the inspiration for this stupid project, and now he's the ma
 
 Everyone has a Steven in their life. Now you can Stevify your own library with yours. **Batteries not included. My Steven not included.** Get your own Steven, upload a few photos, and inject their ugly face onto every single one of your audiobook covers until they're the main character of your entire Plex library.
 
-Stevify watches your Plex audiobook library for books you've labelled, asks Google's Gemini to repaint each cover with your Steven's face on the most suitable character, lets you pick the best attempt, and then **defends that cover against Plex for the rest of time**. If Plex refreshes the metadata, they come back. If the library gets rebuilt, they come back. Mount your media folder and they'll survive a full database wipe too, because the cover gets saved right alongside the book.
+Stevify watches your Plex audiobook library for books you've labelled, asks Google's Gemini to repaint each cover with your Steven's face on the most suitable character, lets you pick the best attempt, and **locks it in place in Plex**. If a metadata refresh or library rebuild overwrites it, Stevify puts the cover right back — and if you mount your media folder, it saves a backup copy right alongside each book too.
 
 <p align="center">
   <img src="docs/img/before-after.svg" alt="Photos of Steven plus the original cover of A Parade of Horribles (Dungeon Crawler Carl) go into Gemini; out comes the same cover with Steven as the hero." width="100%">

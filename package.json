@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Puts your friend's face on Plex audiobook covers and keeps them applied forever",
+  "description": "Put your friend's face on every audiobook cover in your Plex library with Gemini",
   "repository": {
     "type": "git",
     "url": "https://github.com/anthonynichols/stevify.git"
