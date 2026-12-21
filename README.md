@@ -12,7 +12,7 @@
   <a href="https://github.com/anthonynichols/stevify/pkgs/container/stevify"><img alt="Docker" src="https://img.shields.io/github/actions/workflow/status/anthonynichols/stevify/docker.yml?branch=main&label=docker&style=flat-square&labelColor=1c1c1c&color=e5a00d"></a>
   <img alt="Node 24" src="https://img.shields.io/badge/node-24-e5a00d?style=flat-square&labelColor=1c1c1c">
   <img alt="Runtime dependencies: 0" src="https://img.shields.io/badge/runtime%20deps-0-e5a00d?style=flat-square&labelColor=1c1c1c">
-  <a href="https://forums.unraid.net/topic/201676-support-stevify-put-your-friends-face-on-every-plex-audiobook-cover/"><img alt="Unraid Community Apps" src="https://img.shields.io/badge/unraid-community%20apps-e5a00d?style=flat-square&labelColor=1c1c1c"></a>
+  <a href="https://ca.unraid.net/apps?q=stevify"><img alt="Unraid Community Apps" src="https://img.shields.io/badge/unraid-community%20apps-e5a00d?style=flat-square&labelColor=1c1c1c"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-e5a00d?style=flat-square&labelColor=1c1c1c"></a>
   <img alt="Steven: everywhere" src="https://img.shields.io/badge/steven-everywhere-e5a00d?style=flat-square&labelColor=1c1c1c">
   <img alt="Usefulness: none" src="https://img.shields.io/badge/usefulness-none-f0706a?style=flat-square&labelColor=1c1c1c">
@@ -116,7 +116,9 @@ One page, served by the container on port `5318`. It shows:
 
 ### Unraid (Community Applications)
 
-1. Open the **Apps** tab in Unraid and search for **Stevify**.
+<a href="https://ca.unraid.net/apps?q=stevify"><img alt="Install via Unraid Community Applications" src="https://img.shields.io/badge/Install%20on%20Unraid-Community%20Applications-e5a00d?style=for-the-badge&labelColor=1c1c1c"></a>
+
+1. Open [Stevify on Unraid Community Applications](https://ca.unraid.net/apps?q=stevify) (or search **Stevify** in your Unraid **Apps** tab) and click **Install**.
 2. Paste your `GEMINI_API_KEY`, `PLEX_URL`, and `PLEX_TOKEN` (and optionally change `SUBJECT_NAME` to your friend's name).
 3. Click **Apply** and open the WebUI on port `5318`.
 
