@@ -13,6 +13,9 @@
   <WebUI>http://[IP]:[PORT:5318]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/anthonynichols/stevify/main/templates/stevify.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/anthonynichols/stevify/main/docs/img/icon.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/anthonynichols/stevify/main/docs/img/screenshots/before-after.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/anthonynichols/stevify/main/docs/img/screenshots/gallery-highlights.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/anthonynichols/stevify/main/docs/img/screenshots/review-ui.png</Screenshot>
   <ExtraParams/>
   <PostArgs/>
   <DonateText/>
